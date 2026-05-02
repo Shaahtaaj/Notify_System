@@ -1,0 +1,688 @@
+:root {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --panel-strong: #ffffff;
+    --line: #d8e0ea;
+    --line-strong: #c2cfda;
+    --ink: #132033;
+    --muted: #66758a;
+    --brand: #0a7a79;
+    --brand-deep: #064c5e;
+    --accent: #ffb454;
+    --success: #157347;
+    --warning: #a15d00;
+    --danger: #b42318;
+    --info: #0f5fa7;
+    --shadow: 0 14px 34px rgba(16, 33, 51, 0.08);
+    --radius: 8px;
+    --control-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 280px);
+    font-size: 15px;
+}
+
+.shell {
+    width: min(1560px, calc(100% - 32px));
+    margin: 24px auto 40px;
+}
+
+.hero {
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 12px;
+    background:
+        linear-gradient(135deg, rgba(6, 76, 94, 0.97), rgba(10, 122, 121, 0.92));
+    color: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.7;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.hero-card,
+.panel,
+.table-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.hero-card {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+}
+
+.hero-card span,
+.stat-card span {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-card strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.75fr);
+    gap: 18px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.left-stack,
+.right-stack {
+    display: grid;
+    gap: 18px;
+}
+
+.panel,
+.table-panel {
+    padding: clamp(16px, 2vw, 22px);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.panel-head h2,
+.table-panel h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 0;
+}
+
+.panel-head p,
+.table-panel p,
+.helper {
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.5rem;
+    margin-top: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+}
+
+.field label {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.field-hint {
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--control-radius);
+    border: 1px solid var(--line);
+    background: #ffffff;
+    padding: 11px 12px;
+    color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: rgba(10, 122, 121, 0.6);
+    box-shadow: 0 0 0 4px rgba(10, 122, 121, 0.13);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.button {
+    border: 0;
+    border-radius: var(--control-radius);
+    min-height: 42px;
+    padding: 11px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-primary {
+    color: #ffffff;
+    background: var(--brand-deep);
+    box-shadow: 0 14px 28px rgba(10, 122, 121, 0.28);
+}
+
+.button-secondary {
+    color: var(--ink);
+    background: #f5f8fb;
+    border: 1px solid var(--line);
+}
+
+.button-danger {
+    color: #ffffff;
+    background: var(--danger);
+    padding: 9px 12px;
+    min-height: 38px;
+}
+
+.button-small {
+    padding: 9px 12px;
+    min-height: 38px;
+}
+
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.pill {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #f3f8f9;
+    border: 1px solid rgba(10, 122, 121, 0.15);
+    color: var(--brand-deep);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.callout {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin-top: 18px;
+    border: 1px solid rgba(255, 180, 84, 0.35);
+    background: rgba(255, 180, 84, 0.12);
+    color: #6b4a00;
+    line-height: 1.65;
+}
+
+.error-banner {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(180, 35, 24, 0.22);
+    background: rgba(180, 35, 24, 0.08);
+    color: var(--danger);
+}
+
+.success-banner {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(21, 115, 71, 0.22);
+    background: rgba(21, 115, 71, 0.08);
+    color: var(--success);
+}
+
+.student-form {
+    display: grid;
+    gap: 14px;
+}
+
+.score-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.progress-bar {
+    margin-top: 16px;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: #dfe8ef;
+    overflow: hidden;
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    transition: width 0.35s ease;
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.progress-card {
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+}
+
+.progress-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.progress-card strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.35rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-success {
+    background: rgba(21, 115, 71, 0.12);
+    color: var(--success);
+}
+
+.status-warning {
+    background: rgba(161, 93, 0, 0.14);
+    color: var(--warning);
+}
+
+.status-danger {
+    background: rgba(180, 35, 24, 0.12);
+    color: var(--danger);
+}
+
+.status-info {
+    background: rgba(15, 95, 167, 0.12);
+    color: var(--info);
+}
+
+.status-neutral {
+    background: rgba(91, 107, 130, 0.12);
+    color: var(--muted);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1120px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: #f7fafc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: rgba(10, 122, 121, 0.035);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.edit-row td {
+    background: #f8fafc;
+}
+
+.edit-student-form {
+    padding: 6px 0;
+}
+
+.progress-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.progress-poor {
+    background: rgba(180, 35, 24, 0.12);
+    color: var(--danger);
+}
+
+.progress-good {
+    background: rgba(15, 95, 167, 0.12);
+    color: var(--info);
+}
+
+.progress-best {
+    background: rgba(255, 180, 84, 0.18);
+    color: var(--warning);
+}
+
+.progress-excellent {
+    background: rgba(21, 115, 71, 0.12);
+    color: var(--success);
+}
+
+.activity-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.activity-item {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--panel-strong);
+}
+
+.activity-item strong {
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.activity-item p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.empty-state {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: #f8fafc;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (min-width: 1280px) {
+    .form-grid {
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+
+    .score-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1320px) {
+    .layout,
+    .hero-grid,
+    .stat-grid,
+    .progress-grid,
+    .score-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .shell {
+        width: min(100% - 16px, 1200px);
+        margin: 12px auto 24px;
+    }
+
+    .hero,
+    .panel,
+    .table-panel {
+        padding: 14px;
+    }
+
+    .hero {
+        border-radius: var(--radius);
+    }
+
+    .hero p,
+    .panel-head p,
+    .table-panel p,
+    .helper {
+        line-height: 1.5;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button,
+    .table-actions .button,
+    .table-actions .inline-form {
+        width: 100%;
+    }
+
+    .stat-grid,
+    .progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .table-wrap {
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+        display: block;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody {
+        display: grid;
+        gap: 12px;
+    }
+
+    tbody tr {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #ffffff;
+        box-shadow: 0 8px 18px rgba(16, 33, 51, 0.06);
+        overflow: hidden;
+    }
+
+    tbody tr:hover {
+        background: #ffffff;
+    }
+
+    td {
+        display: grid;
+        grid-template-columns: minmax(112px, 38%) minmax(0, 1fr);
+        gap: 12px;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+    }
+
+    td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .edit-row {
+        margin-top: -8px;
+    }
+
+    .edit-row td {
+        display: block;
+    }
+
+    .edit-row td::before {
+        content: none;
+    }
+
+    .table-actions {
+        justify-content: stretch;
+    }
+}
+
+@media (max-width: 440px) {
+    body {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .stat-grid,
+    .progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    td {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
