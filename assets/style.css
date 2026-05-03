@@ -22,6 +22,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: "Segoe UI", "Trebuchet MS", sans-serif;
@@ -82,7 +86,7 @@ body {
 }
 
 .hero-card span,
-.stat-card span {
+.quick-nav a {
     display: block;
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -90,11 +94,45 @@ body {
     color: rgba(255, 255, 255, 0.72);
 }
 
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
 .hero-card strong {
     display: block;
     margin-top: 8px;
     font-size: 1.05rem;
     font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.quick-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.quick-nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
 }
 
 .layout {
@@ -114,6 +152,7 @@ body {
 .panel,
 .table-panel {
     padding: clamp(16px, 2vw, 22px);
+    scroll-margin-top: 16px;
 }
 
 .panel-head {
@@ -200,6 +239,11 @@ textarea {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: #98a6b8;
+}
+
 textarea {
     min-height: 150px;
     resize: vertical;
@@ -247,6 +291,10 @@ textarea:focus {
     box-shadow: 0 14px 28px rgba(10, 122, 121, 0.28);
 }
 
+.button-primary:hover {
+    background: var(--brand);
+}
+
 .button-secondary {
     color: var(--ink);
     background: #f5f8fb;
@@ -280,6 +328,65 @@ textarea:focus {
     color: var(--brand-deep);
     font-size: 0.9rem;
     font-weight: 600;
+    cursor: pointer;
+}
+
+.pill:hover {
+    background: #e7f2f3;
+    transform: none;
+}
+
+.message-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.6fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.preview-box,
+.sms-meter {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #f8fafc;
+}
+
+.preview-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.preview-head span,
+.sms-meter span,
+.toolbar-status span:last-child {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.preview-head strong {
+    color: var(--brand-deep);
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.preview-box p,
+.sms-meter p {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.sms-meter strong {
+    display: block;
+    margin: 8px 0;
+    font-size: 1.2rem;
 }
 
 .callout {
@@ -311,6 +418,50 @@ textarea:focus {
 .student-form {
     display: grid;
     gap: 14px;
+}
+
+.collapsible-form {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.collapsible-form summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 13px 14px;
+    color: var(--brand-deep);
+    cursor: pointer;
+    font-weight: 800;
+    list-style: none;
+}
+
+.collapsible-form summary::-webkit-details-marker {
+    display: none;
+}
+
+.summary-arrow {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 999px;
+    background: #e7f2f3;
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.collapsible-form[open] .summary-arrow {
+    transform: rotate(90deg);
+}
+
+.collapsible-form .student-form {
+    padding: 0 14px 14px;
 }
 
 .score-grid {
@@ -407,6 +558,36 @@ textarea:focus {
     background: #ffffff;
 }
 
+.table-wrap:focus-within {
+    box-shadow: 0 0 0 4px rgba(10, 122, 121, 0.08);
+}
+
+.table-toolbar {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 14px;
+}
+
+.toolbar-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #f8fafc;
+    white-space: nowrap;
+}
+
+.toolbar-status span:first-child {
+    color: var(--brand-deep);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -430,6 +611,7 @@ th {
     position: sticky;
     top: 0;
     z-index: 1;
+    white-space: nowrap;
 }
 
 tbody tr:last-child td {
@@ -453,6 +635,14 @@ tbody tr:hover {
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
+}
+
+.student-card-head {
+    display: block;
+}
+
+.mobile-row-toggle {
+    display: none;
 }
 
 .edit-row td {
@@ -506,8 +696,9 @@ tbody tr:hover {
 }
 
 .activity-item strong {
-    display: inline-block;
+    display: inline;
     margin-right: 8px;
+    overflow-wrap: anywhere;
 }
 
 .activity-item p {
@@ -523,6 +714,11 @@ tbody tr:hover {
     border: 1px dashed var(--line);
     color: var(--muted);
     text-align: center;
+}
+
+.compact-empty {
+    margin-bottom: 12px;
+    padding: 14px;
 }
 
 @media (min-width: 1280px) {
@@ -568,8 +764,32 @@ tbody tr:hover {
         line-height: 1.5;
     }
 
+    .quick-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-nav a {
+        justify-content: center;
+        text-align: center;
+    }
+
     .form-grid {
         grid-template-columns: 1fr;
+    }
+
+    .message-tools,
+    .table-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .preview-head strong {
+        text-align: left;
     }
 
     .panel-head {
@@ -628,6 +848,10 @@ tbody tr:hover {
         overflow: hidden;
     }
 
+    tbody tr[hidden] {
+        display: none;
+    }
+
     tbody tr:hover {
         background: #ffffff;
     }
@@ -641,6 +865,14 @@ tbody tr:hover {
         overflow-wrap: anywhere;
     }
 
+    tr[data-student-row]:not(.is-expanded) td:not([data-label="Student"]) {
+        display: none;
+    }
+
+    tr[data-student-row]:not(.is-expanded) td[data-label="Student"] {
+        border-bottom: 0;
+    }
+
     td::before {
         content: attr(data-label);
         color: var(--muted);
@@ -650,12 +882,49 @@ tbody tr:hover {
         text-transform: uppercase;
     }
 
+    td[data-label="Student"] {
+        grid-template-columns: 1fr;
+    }
+
+    td[data-label="Student"]::before {
+        content: none;
+    }
+
+    .student-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .mobile-row-toggle {
+        display: inline-grid;
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #f3f8f9;
+        color: var(--brand-deep);
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    tr[data-student-row].is-expanded .mobile-row-toggle {
+        transform: rotate(90deg);
+        background: #e7f2f3;
+    }
+
     .edit-row {
         margin-top: -8px;
     }
 
     .edit-row td {
         display: block;
+        padding: 12px;
     }
 
     .edit-row td::before {
@@ -674,6 +943,10 @@ tbody tr:hover {
 
     .hero h1 {
         font-size: 1.7rem;
+    }
+
+    .quick-nav {
+        grid-template-columns: 1fr;
     }
 
     .stat-grid,

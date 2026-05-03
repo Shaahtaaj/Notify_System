@@ -106,9 +106,23 @@ $studentCount = count($students);
 $classLabel = $selectedClass !== '' ? $selectedClass : 'All Classes';
 $attendanceTotalDays = attendanceWorkingDaysTotal();
 $templatePayload = json_encode($templateMap, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+$studentPreviewRows = array_map(static fn (array $student): array => [
+    'student_name' => (string) $student['student_name'],
+    'father_name' => (string) $student['father_name'],
+    'student_class' => (string) $student['student_class'],
+    'attendance_days' => (string) $student['attendance_days'],
+    'attendance_total_days' => (string) $student['attendance_total_days'],
+    'attendance_summary' => (string) $student['attendance_summary'],
+    'progress_level' => (string) $student['progress_level'],
+    'progress_sindhi' => (string) $student['progress_sindhi'],
+    'math_score' => (string) $student['math_score'],
+    'science_score' => (string) $student['science_score'],
+    'english_score' => (string) $student['english_score'],
+], $students);
 $notifyPayload = json_encode([
     'baseUrl' => baseUrl(),
     'templates' => $templateMap,
+    'students' => $studentPreviewRows,
 ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 $placeholderList = [
     'student_name',
@@ -155,11 +169,19 @@ $placeholderList = [
                     <strong><?= e($classLabel) ?> • <?= e((string) $studentCount) ?> students</strong>
                 </div>
             </div>
+
+            <nav class="quick-nav" aria-label="Dashboard sections">
+                <a href="#students">Students</a>
+                <a href="#import">Import</a>
+                <a href="#composer">Composer</a>
+                <a href="#student-list">Student List</a>
+                <a href="#live-progress">Progress</a>
+            </nav>
         </header>
 
         <main class="layout">
             <div class="left-stack">
-                <section class="panel">
+                <section class="panel" id="students">
                     <div class="panel-head">
                         <div>
                             <h2>Class Filter</h2>
@@ -205,7 +227,7 @@ $placeholderList = [
                     <?php endif; ?>
                 </section>
 
-                <section class="panel">
+                <section class="panel" id="import">
                     <div class="panel-head">
                         <div>
                             <h2>Student Records</h2>
@@ -221,67 +243,74 @@ $placeholderList = [
                         <div class="error-banner"><?= e($studentActionError) ?></div>
                     <?php endif; ?>
 
-                    <form method="post" class="student-form">
-                        <input type="hidden" name="student_action" value="add">
+                    <details class="collapsible-form">
+                        <summary>
+                            <span>Add Student Details</span>
+                            <span class="summary-arrow" aria-hidden="true">›</span>
+                        </summary>
 
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="admission_no">GR</label>
-                                <input id="admission_no" name="admission_no" type="text" placeholder="GR-003" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="student_name">Student Name</label>
-                                <input id="student_name" name="student_name" type="text" placeholder="Student full name" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="father_name">Father Name</label>
-                                <input id="father_name" name="father_name" type="text" placeholder="Father full name" <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="student_class">Class</label>
-                                <input id="student_class" name="student_class" type="text" value="<?= e($selectedClass) ?>" placeholder="Ninth Class" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="parent_phone_number">Mobile Number</label>
-                                <input id="parent_phone_number" name="parent_phone_number" type="tel" placeholder="+923001112223" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                        </div>
+                        <form method="post" class="student-form">
+                            <input type="hidden" name="student_action" value="add">
 
-                        <div class="form-grid score-grid">
-                            <div class="field">
-                                <label for="attendance_days">Attendance Days</label>
-                                <input id="attendance_days" name="attendance_days" type="number" min="0" max="<?= e($attendanceTotalDays) ?>" step="1" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                                <span class="field-hint">Out of <?= e((string) $attendanceTotalDays) ?> working days this month</span>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="admission_no">GR</label>
+                                    <input id="admission_no" name="admission_no" type="text" placeholder="GR-003" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="student_name">Student Name</label>
+                                    <input id="student_name" name="student_name" type="text" placeholder="Student full name" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="father_name">Father Name</label>
+                                    <input id="father_name" name="father_name" type="text" placeholder="Father full name" <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="student_class">Class</label>
+                                    <input id="student_class" name="student_class" type="text" value="<?= e($selectedClass) ?>" placeholder="Ninth Class" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="parent_phone_number">Mobile Number</label>
+                                    <input id="parent_phone_number" name="parent_phone_number" type="tel" placeholder="+923001112223" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
                             </div>
-                            <div class="field">
-                                <label for="progress_level">Progress</label>
-                                <select id="progress_level" name="progress_level" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                                    <?php foreach ($progressOptions as $progressOption): ?>
-                                        <option value="<?= e($progressOption) ?>"><?= e(ucfirst($progressOption)) ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="math_score">Math</label>
-                                <input id="math_score" name="math_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="science_score">Science</label>
-                                <input id="science_score" name="science_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                            <div class="field">
-                                <label for="english_score">English</label>
-                                <input id="english_score" name="english_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
-                            </div>
-                        </div>
 
-                        <div class="button-row">
-                            <button type="submit" class="button button-primary" <?= $errorMessage !== null ? 'disabled' : '' ?>>Add Student</button>
-                        </div>
-                    </form>
+                            <div class="form-grid score-grid">
+                                <div class="field">
+                                    <label for="attendance_days">Attendance Days</label>
+                                    <input id="attendance_days" name="attendance_days" type="number" min="0" max="<?= e($attendanceTotalDays) ?>" step="1" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                    <span class="field-hint">Out of <?= e((string) $attendanceTotalDays) ?> working days this month</span>
+                                </div>
+                                <div class="field">
+                                    <label for="progress_level">Progress</label>
+                                    <select id="progress_level" name="progress_level" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                        <?php foreach ($progressOptions as $progressOption): ?>
+                                            <option value="<?= e($progressOption) ?>"><?= e(ucfirst($progressOption)) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="math_score">Math</label>
+                                    <input id="math_score" name="math_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="science_score">Science</label>
+                                    <input id="science_score" name="science_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                                <div class="field">
+                                    <label for="english_score">English</label>
+                                    <input id="english_score" name="english_score" type="number" min="0" max="100" step="0.01" value="0" required <?= $errorMessage !== null ? 'disabled' : '' ?>>
+                                </div>
+                            </div>
+
+                            <div class="button-row">
+                                <button type="submit" class="button button-primary" <?= $errorMessage !== null ? 'disabled' : '' ?>>Add Student</button>
+                            </div>
+                        </form>
+                    </details>
                 </section>
 
-                <section class="panel">
+                <section class="panel" id="composer">
                     <div class="panel-head">
                         <div>
                             <h2>Import Excel Worksheet</h2>
@@ -359,8 +388,23 @@ $placeholderList = [
 
                         <div class="pill-row">
                             <?php foreach ($placeholderList as $placeholder): ?>
-                                <span class="pill">{<?= e($placeholder) ?>}</span>
+                                <button type="button" class="pill" data-placeholder="<?= e($placeholder) ?>">{<?= e($placeholder) ?>}</button>
                             <?php endforeach; ?>
+                        </div>
+
+                        <div class="message-tools">
+                            <div class="preview-box">
+                                <div class="preview-head">
+                                    <span>Live Preview</span>
+                                    <strong id="preview-student-name">No student selected</strong>
+                                </div>
+                                <p id="message-preview">Load students to preview the final SMS text.</p>
+                            </div>
+                            <div class="sms-meter">
+                                <span>SMS Size</span>
+                                <strong id="sms-counter">0 chars • 0 SMS</strong>
+                                <p id="sms-counter-help">Unicode messages usually fit 70 characters per SMS.</p>
+                            </div>
                         </div>
 
                         <div class="button-row">
@@ -388,7 +432,7 @@ $placeholderList = [
                     </form>
                 </section>
 
-                <section class="table-panel">
+                <section class="table-panel" id="student-list">
                     <div class="panel-head">
                         <div>
                             <h2>Student Batch Preview</h2>
@@ -407,6 +451,18 @@ $placeholderList = [
                     <?php elseif ($studentCount === 0): ?>
                         <div class="empty-state">No students matched the selected class.</div>
                     <?php else: ?>
+                        <div class="table-toolbar">
+                            <div class="field">
+                                <label for="student-search">Find Student</label>
+                                <input id="student-search" type="search" placeholder="Search by GR, name, father, class, or mobile">
+                            </div>
+                            <div class="toolbar-status">
+                                <span id="student-filter-count"><?= e((string) $studentCount) ?></span>
+                                <span>visible</span>
+                            </div>
+                        </div>
+                        <div id="student-search-empty" class="empty-state compact-empty" hidden>No matching students found.</div>
+
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -425,10 +481,33 @@ $placeholderList = [
                                 </thead>
                                 <tbody>
                                     <?php foreach ($students as $student): ?>
-                                        <tr>
+                                        <?php
+                                            $studentSearchText = strtolower(implode(' ', [
+                                                $student['admission_no'],
+                                                $student['student_name'],
+                                                $student['father_name'],
+                                                $student['student_class'],
+                                                $student['parent_phone_number'],
+                                                $student['attendance_summary'],
+                                                $student['progress_level'],
+                                            ]));
+                                        ?>
+                                        <tr data-student-row data-search-text="<?= e($studentSearchText) ?>" data-student-id="<?= e($student['id']) ?>">
                                             <td data-label="Student">
-                                                <strong><?= e($student['student_name']) ?></strong><br>
-                                                <span class="muted">GR: <?= e($student['admission_no']) ?></span>
+                                                <div class="student-card-head">
+                                                    <div>
+                                                        <strong><?= e($student['student_name']) ?></strong><br>
+                                                        <span class="muted">GR: <?= e($student['admission_no']) ?></span>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        class="mobile-row-toggle"
+                                                        data-student-toggle="<?= e($student['id']) ?>"
+                                                        aria-label="Show student details"
+                                                    >
+                                                        ›
+                                                    </button>
+                                                </div>
                                             </td>
                                             <td data-label="Father"><?= e($student['father_name']) ?></td>
                                             <td data-label="Class"><?= e($student['student_class']) ?></td>
@@ -453,7 +532,7 @@ $placeholderList = [
                                                 </div>
                                             </td>
                                         </tr>
-                                        <tr class="edit-row" id="edit-student-<?= e($student['id']) ?>" hidden>
+                                        <tr class="edit-row" id="edit-student-<?= e($student['id']) ?>" data-edit-row="<?= e($student['id']) ?>" hidden>
                                             <td colspan="10">
                                                 <form method="post" class="student-form edit-student-form">
                                                     <input type="hidden" name="student_action" value="update">
@@ -528,7 +607,7 @@ $placeholderList = [
             </div>
 
             <aside class="right-stack">
-                <section class="panel">
+                <section class="panel" id="live-progress">
                     <div class="panel-head">
                         <div>
                             <h2>Live Progress</h2>
